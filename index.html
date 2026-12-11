@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday My Girl 💗</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Trebuchet MS", sans-serif;
+        background: linear-gradient(135deg, #a9dcff, #ffd1e6);
+        color: #765b9c;
+        text-align: center;
+        overflow-x: hidden;
+      }
+
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 35px 15px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      h1 {
+        font-size: clamp(38px, 9vw, 75px);
+        color: white;
+        text-shadow: 3px 4px 10px #b67db7;
+        animation: muncul 1.5s ease;
+        z-index: 2;
+      }
+
+      .my-girl {
+        font-size: clamp(30px, 7vw, 55px);
+        color: #f36cae;
+        margin: 10px;
+        font-weight: bold;
+        text-shadow: 2px 3px 5px white;
+      }
+
+      .name {
+        font-size: 21px;
+        background: white;
+        color: #e77eac;
+        padding: 12px 25px;
+        border-radius: 30px;
+        margin: 15px;
+        box-shadow: 0 5px 15px #a88eb855;
+      }
+
+      /* KUE */
+
+      .cake {
+        position: relative;
+        width: 230px;
+        height: 210px;
+        margin: 20px auto 35px;
+        animation: mengambang 3s infinite ease-in-out;
+        z-index: 2;
+      }
+
+      .candle {
+        position: absolute;
+        bottom: 155px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 13px;
+        height: 48px;
+        background: repeating-linear-gradient(
+          45deg,
+          #ff8fbd,
+          #ff8fbd 5px,
+          white 5px,
+          white 10px
+        );
+        border-radius: 5px;
+      }
+
+      .flame {
+        position: absolute;
+        width: 19px;
+        height: 28px;
+        background: #ffbd45;
+        border-radius: 50% 50% 40% 40%;
+        top: -29px;
+        left: -3px;
+        box-shadow: 0 0 20px #ffb52e;
+        animation: api 0.5s infinite alternate;
+      }
+
+      @keyframes api {
+        from {
+          transform: scale(1) rotate(-5deg);
+        }
+        to {
+          transform: scale(1.2) rotate(5deg);
+        }
+      }
+
+      .cake-top {
+        position: absolute;
+        bottom: 110px;
+        width: 170px;
+        height: 48px;
+        background: #ffadd1;
+        border-radius: 15px 15px 8px 8px;
+        left: 30px;
+        box-shadow: inset 0 -8px #f58dbb;
+      }
+
+      .cake-top::before {
+        content: "♥  ♥  ♥";
+        color: white;
+        font-size: 20px;
+        position: absolute;
+        top: 10px;
+        left: 48px;
+      }
+
+      .cake-bottom {
+        position: absolute;
+        bottom: 25px;
+        width: 230px;
+        height: 90px;
+        background: #ffcae2;
+        border-radius: 15px 15px 25px 25px;
+        box-shadow: inset 0 -12px #f39ac3;
+      }
+
+      .cake-bottom::before {
+        content: "🎀";
+        font-size: 35px;
+        position: absolute;
+        top: 22px;
+        left: 95px;
+      }
+
+      .plate {
+        position: absolute;
+        bottom: 12px;
+        width: 260px;
+        height: 15px;
+        background: white;
+        border-radius: 50%;
+        left: -15px;
+        box-shadow: 0 5px 10px #a5a5a555;
+      }
+
+      /* TOMBOL */
+
+      button {
+        background: linear-gradient(135deg, #ff83b9, #ec6da8);
+        color: white;
+        padding: 16px 35px;
+        border: 3px solid white;
+        border-radius: 40px;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: 0 7px 15px #b97ca655;
+        transition: 0.3s;
+        z-index: 3;
+      }
+
+      button:hover {
+        transform: scale(1.1);
+        box-shadow: 0 10px 25px #d96ca855;
+      }
+
+      /* PESAN */
+
+      .message {
+        display: none;
+        max-width: 600px;
+        width: 90%;
+        background: rgba(255, 255, 255, 0.9);
+        padding: 35px 25px;
+        border-radius: 25px;
+        margin: 30px auto;
+        box-shadow: 0 10px 30px #b48cb655;
+        animation: muncul 1s;
+        z-index: 4;
+      }
+
+      .message h2 {
+        color: #ed75ad;
+        margin-bottom: 20px;
+      }
+
+      .message p {
+        line-height: 2;
+        font-size: 17px;
+      }
+
+      @keyframes muncul {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes mengambang {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-15px);
+        }
+      }
+
+      /* PETASAN */
+
+      .firework {
+        position: fixed;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 5;
+        animation: ledakan 1.2s ease-out forwards;
+      }
+
+      @keyframes ledakan {
+        0% {
+          box-shadow: 0 0 0 0 #ff73b4;
+          opacity: 1;
+        }
+        100% {
+          box-shadow:
+            0 -65px #ff73b4,
+            45px -45px #ffffff,
+            65px 0 #8dd8ff,
+            45px 45px #ffdb79,
+            0 65px #ff73b4,
+            -45px 45px #ffffff,
+            -65px 0 #8dd8ff,
+            -45px -45px #ffdb79;
+          opacity: 0;
+        }
+      }
+
+      /* CONFETTI */
+
+      .confetti {
+        position: fixed;
+        top: -20px;
+        z-index: 6;
+        pointer-events: none;
+        animation: jatuh linear forwards;
+      }
+
+      @keyframes jatuh {
+        to {
+          transform: translateY(110vh) rotate(720deg);
+          opacity: 0;
+        }
+      }
+
+      /* HATI */
+
+      .heart {
+        position: fixed;
+        bottom: -30px;
+        animation: hatiNaik 7s linear forwards;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      @keyframes hatiNaik {
+        to {
+          transform: translateY(-110vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      footer {
+        padding: 25px;
+        color: #956c9d;
+        background: #ffe3f0;
+      }
+
+      @media (max-width: 500px) {
+        .cake {
+          transform: scale(0.9);
+          margin-top: 15px;
+          margin-bottom: 25px;
+        }
+
+        .message {
+          padding: 25px 18px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <section class="hero">
+      <p style="font-size: 18px; margin-bottom: 20px">
+        🎀 A SPECIAL DAY FOR YOU 🎀
+      </p>
+
+      <h1>HAPPY BIRTHDAY</h1>
+
+      <div class="my-girl">MY GIRL ♡</div>
+
+      <div class="name">Aynara Putria Wijaya 💗</div>
+
+      <!-- KUE ULANG TAHUN -->
+
+      <div class="cake">
+        <div class="candle">
+          <div class="flame"></div>
+        </div>
+
+        <div class="cake-top"></div>
+        <div class="cake-bottom"></div>
+        <div class="plate"></div>
+      </div>
+
+      <p style="margin-bottom: 25px">
+        Today is all about you, my favorite person! 🩵
+      </p>
+
+      <button onclick="surprise()">🎁 BUKA KEJUTAN 💗</button>
+
+      <!-- PESAN KEJUTAN -->
+
+      <div class="message" id="message">
+        <h2>Happy Birthday, My Girl! 💕</h2>
+
+        <p>
+          Selamat ulang tahun, Sayang! 🎂
+          <br /><br />
+
+          Hari ini adalah hari spesial untuk seseorang yang sangat istimewa.
+          <br /><br />
+
+          Semoga di umur yang baru ini, kamu selalu diberikan kesehatan,
+          kebahagiaan, dan kemudahan dalam segala hal.
+          <br /><br />
+
+          Semoga semua impian yang kamu punya bisa tercapai satu per satu.
+          Jangan pernah berhenti menjadi dirimu sendiri yang luar biasa.
+          <br /><br />
+
+          Terima kasih sudah mau menerima ku jadi pacar mu walaupun kita baru 1
+          minggu lebih pacaran.
+          <br /><br />
+
+          I hope your smile never fades. You deserve all the happiness in this
+          world.
+          <br /><br />
+
+          <b>I LOVE YOU, MY GIRL! 💗</b>
+        </p>
+
+        <div style="font-size: 35px; margin-top: 20px">🎂 🎀 💗 🧸</div>
+      </div>
+    </section>
+
+    <footer>
+      Made with love, specially for Aynara 💗
+      <br />
+      Happy Birthday, My Girl! 🩵
+    </footer>
+
+    <script>
+      // KEJUTAN
+
+      function surprise() {
+        const message = document.getElementById("message");
+
+        message.style.display = "block";
+
+        message.scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+        });
+
+        // PETASAN BESAR
+        for (let i = 0; i < 35; i++) {
+          setTimeout(() => {
+            firework();
+          }, i * 100);
+        }
+
+        // CONFETTI
+        for (let i = 0; i < 100; i++) {
+          setTimeout(() => {
+            confetti();
+          }, i * 25);
+        }
+      }
+
+      // ANIMASI PETASAN
+
+      function firework() {
+        const f = document.createElement("div");
+
+        f.className = "firework";
+
+        f.style.left = Math.random() * 100 + "vw";
+        f.style.top = Math.random() * 75 + "vh";
+
+        document.body.appendChild(f);
+
+        setTimeout(() => f.remove(), 1300);
+      }
+
+      // ANIMASI CONFETTI
+
+      function confetti() {
+        const c = document.createElement("div");
+
+        c.className = "confetti";
+
+        const symbols = ["💗", "🩵", "✨", "🎉", "🌸", "🎀"];
+
+        c.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.fontSize = 15 + Math.random() * 20 + "px";
+        c.style.animationDuration = 3 + Math.random() * 4 + "s";
+
+        document.body.appendChild(c);
+
+        setTimeout(() => c.remove(), 7000);
+      }
+
+      // HATI BERTERBANGAN
+
+      function heart() {
+        const h = document.createElement("div");
+
+        h.className = "heart";
+
+        h.innerHTML = ["💗", "💕", "🩵", "💖"][Math.floor(Math.random() * 4)];
+
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.fontSize = 15 + Math.random() * 20 + "px";
+        h.style.animationDuration = 5 + Math.random() * 5 + "s";
+
+        document.body.appendChild(h);
+
+        setTimeout(() => h.remove(), 10000);
+      }
+
+      // PETASAN OTOMATIS
+
+      setInterval(() => {
+        if (Math.random() > 0.5) {
+          firework();
+        }
+      }, 1500);
+
+      // CONFETTI OTOMATIS
+
+      setInterval(() => {
+        if (Math.random() > 0.7) {
+          confetti();
+        }
+      }, 800);
+
+      // HATI OTOMATIS
+
+      setInterval(heart, 900);
+    </script>
+  </body>
+</html>
